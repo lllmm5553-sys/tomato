@@ -1,0 +1,7 @@
+name = "shizhou-ai-study-api"
+main = "worker.js"
+compatibility_date = "2026-12-21"
+
+# 不要把 DEEPSEEK_API_KEY 写进本文件或提交到 GitHub。
+# 部署后用 Cloudflare 控制台添加 Secret：DEEPSEEK_API_KEY；
+# 再添加变量 ALLOWED_ORIGINS，例如 https://yourname.github.io

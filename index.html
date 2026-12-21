@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="拾周 · AI 学伴：把番茄钟学情与每周计划，变成一个更懂你的学习对话。纯静态前端，可部署到 GitHub Pages。" />
+    <title>拾周 · 学情看板</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./ai.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="phone" id="phone" aria-label="拾周学习规划小工具">
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <span>5G</span>
+        </div>
+        <div id="screen" class="screen">
+          <noscript><p class="noscript">需要启用 JavaScript 才能运行这个小工具。</p></noscript>
+        </div>
+
+        <!-- 新站新增：拾周 · AI 学伴（黑白单页，由 chat.js 驱动；不改变原看板/计划界面） -->
+        <section id="ai-chat" class="ai-chat" aria-label="拾周 AI 学伴" hidden>
+          <div class="ai-topline">
+            <button type="button" class="ai-back" data-ai-action="close" aria-label="返回到学情看板">
+              <span class="back-chevron" aria-hidden="true"></span>看板
+            </button>
+            <button type="button" class="ai-new" data-ai-action="new">新对话</button>
+          </div>
+          <header class="ai-header">
+            <span class="ai-logo" aria-hidden="true">元</span>
+            <div>
+              <p class="ai-kicker">拾周 · 你的学习搭档</p>
+              <h1 tabindex="-1">AI 学伴</h1>
+            </div>
+          </header>
+          <div class="ai-messages" id="ai-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+          <footer class="ai-composer-wrap">
+            <form id="ai-form" class="ai-composer" autocomplete="off">
+              <textarea id="ai-input" rows="1" maxlength="2000" placeholder="问问学伴，例如：分析本周学情" aria-label="给 AI 学伴发送消息"></textarea>
+              <button type="submit" id="ai-send" class="ai-send">发送</button>
+            </form>
+            <p class="ai-footnote">AI 建议仅供参考 · Enter 发送，Shift + Enter 换行</p>
+          </footer>
+          <div class="ai-dialog" id="ai-dialog" hidden>
+            <div class="ai-dialog-card" role="dialog" aria-modal="true" aria-labelledby="ai-dialog-title">
+              <h2 id="ai-dialog-title">开始新对话？</h2>
+              <p>当前会话会被清空，且无法恢复。</p>
+              <div class="ai-dialog-actions">
+                <button type="button" class="ai-dialog-cancel" data-ai-action="cancel-new">取消</button>
+                <button type="button" class="ai-dialog-confirm" data-ai-action="confirm-new">清空并开始</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+        <div id="sheet-root" class="sheet-root"></div>
+      </main>
+    </div>
+    <script src="./config.js"></script>
+    <script src="./planner.js"></script>
+    <script>globalThis.__SHIZHOU_OFFLINE_BUILD__ = true;</script>
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./chat.js"></script>
+  </body>
+</html>

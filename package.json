@@ -1,0 +1,15 @@
+{
+  "name": "shizhou-ai-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "拾周 · AI 学伴：黑白手机版学习规划工具 + DeepSeek 聊天助手；静态前端可部署 GitHub Pages，密钥由 Cloudflare Worker 保管。",
+  "scripts": {
+    "build:planner": "node tools/build-planner.mjs",
+    "test": "node --test tests/worker.test.mjs",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
