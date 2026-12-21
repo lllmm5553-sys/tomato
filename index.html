@@ -8,7 +8,7 @@
     <title>拾周 · 学情看板</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./ai.css" />
+    <link rel="stylesheet" href="./ai.css?v=2" />
   </head>
   <body>
     <div class="app-shell">
@@ -27,7 +27,10 @@
             <button type="button" class="ai-back" data-ai-action="close" aria-label="返回到学情看板">
               <span class="back-chevron" aria-hidden="true"></span>看板
             </button>
-            <button type="button" class="ai-new" data-ai-action="new">新对话</button>
+            <div class="ai-top-actions">
+              <button type="button" class="ai-key" data-ai-action="key" aria-label="设置 DeepSeek API Key">设置 Key</button>
+              <button type="button" class="ai-new" data-ai-action="new">新对话</button>
+            </div>
           </div>
           <header class="ai-header">
             <span class="ai-logo" aria-hidden="true">元</span>
@@ -54,16 +57,34 @@
               </div>
             </div>
           </div>
+          <div class="ai-dialog" id="ai-key-dialog" hidden>
+            <form class="ai-dialog-card ai-key-card" id="ai-key-form" role="dialog" aria-modal="true" aria-labelledby="ai-key-title" novalidate>
+              <h2 id="ai-key-title">连接 DeepSeek</h2>
+              <p class="ai-key-lead">粘贴你的 DeepSeek API Key。它只保存在当前浏览器，不会上传到 GitHub 或自建服务器。</p>
+              <label class="ai-key-label" for="ai-key-input">DeepSeek API Key</label>
+              <div class="ai-key-field">
+                <input id="ai-key-input" name="apiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-..." aria-describedby="ai-key-error">
+                <button type="button" class="ai-key-eye" data-ai-action="toggle-key" aria-label="显示或隐藏 Key">显示</button>
+              </div>
+              <p class="ai-key-hint">直连 api.deepseek.com · 仅保存在当前设备</p>
+              <p class="ai-key-error" id="ai-key-error" role="alert"></p>
+              <button type="button" class="ai-key-remove" data-ai-action="remove-key" hidden>清除已保存的 Key</button>
+              <div class="ai-dialog-actions">
+                <button type="button" class="ai-dialog-cancel" data-ai-action="cancel-key">取消</button>
+                <button type="submit" class="ai-dialog-confirm">保存</button>
+              </div>
+            </form>
+          </div>
         </section>
 
         <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
         <div id="sheet-root" class="sheet-root"></div>
       </main>
     </div>
-    <script src="./config.js"></script>
+    <script src="./config.js?v=2"></script>
     <script src="./planner.js"></script>
     <script>globalThis.__SHIZHOU_OFFLINE_BUILD__ = true;</script>
     <script type="module" src="./app.js"></script>
-    <script type="module" src="./chat.js"></script>
+    <script type="module" src="./chat.js?v=2"></script>
   </body>
 </html>

@@ -1,7 +1,9 @@
 /*
- * 部署后只改这里：填 Cloudflare Worker 的 HTTPS 地址（不要带结尾斜杠）。
- * 这里只放公开的 Worker 地址，绝对不能把 DeepSeek API Key 写在这个文件里。
+ * 直连版配置：当前前端 https://lllmm5553-sys.github.io/tomato/
+ * 浏览器会直接请求下面的 DeepSeek 官方接口。
+ * 这里不要填写任何 API Key：Key 由用户在聊天页「设置 Key」输入，只保存在其浏览器。
  */
 globalThis.SHIZHOU_CONFIG = {
-  workerUrl: 'https://shizhou-ai-study-api.lllmm5553.workers.dev',
+  deepseekApiUrl: 'https://api.deepseek.com/chat/completions',
+  deepseekModel: 'deepseek-chat',
 };
