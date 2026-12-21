@@ -3,5 +3,5 @@
  * 这里只放公开的 Worker 地址，绝对不能把 DeepSeek API Key 写在这个文件里。
  */
 globalThis.SHIZHOU_CONFIG = {
-  workerUrl: '',
+  workerUrl: 'https://shizhou-ai-study-api.lllmm5553.workers.dev',
 };
